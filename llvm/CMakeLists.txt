@@ -212,6 +212,7 @@ if ("lldb" IN_LIST LLVM_ENABLE_PROJECTS)
 endif ()
 
 option(CLANG_ENABLE_CIR "Build ClangIR support into the compiler" ON)
+set(CLANG_ENABLE_CIR ON CACHE BOOL "" FORCE)
 if (CLANG_ENABLE_CIR AND "clang" IN_LIST LLVM_ENABLE_PROJECTS AND
     NOT "mlir" IN_LIST LLVM_ENABLE_PROJECTS)
   message(STATUS "Enabling MLIR as a dependency of ClangIR")

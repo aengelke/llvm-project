@@ -44,7 +44,7 @@
 // See https://github.com/llvm/llvm-project/issues/177519 for AArch64.
 #if !defined(__aarch64__) && !defined(__i386__) &&                             \
     !__has_feature(address_sanitizer) &&                                       \
-    __has_cpp_attribute(clang::preserve_none)
+    __has_cpp_attribute(clang::preserve_none) && 0
 #define PRESERVE_NONE [[clang::preserve_none]]
 #else
 #define PRESERVE_NONE

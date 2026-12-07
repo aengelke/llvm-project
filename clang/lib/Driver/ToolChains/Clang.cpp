@@ -4877,6 +4877,8 @@ renderDebugOptions(const ToolChain &TC, const Driver &D, const llvm::Triple &T,
       DebugInfoKind == llvm::codegenoptions::DebugDirectivesOnly)
     DebugInfoKind = llvm::codegenoptions::NoDebugInfo;
 
+  DebugInfoKind = llvm::codegenoptions::NoDebugInfo;
+
   // strict DWARF is set to false by default. But for DBX, we need it to be set
   // as true by default.
   if (const Arg *A = Args.getLastArg(options::OPT_gstrict_dwarf))
@@ -9467,7 +9469,7 @@ void ClangAs::ConstructJob(Compilation &C, const JobAction &JA,
   }
 
   // If the arguments don't imply DWARF, don't emit any debug info here.
-  if (!EmitDwarf)
+  if (!EmitDwarf || true)
     WantDebug = false;
 
   llvm::codegenoptions::DebugInfoKind DebugInfoKind =
